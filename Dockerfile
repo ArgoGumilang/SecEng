@@ -9,6 +9,11 @@ FROM node:24-slim
 ENV NODE_ENV=production
 WORKDIR /app
 
+# Tambal paket sistem (Debian) yang sudah punya versi perbaikan
+RUN apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/*
+
 # npm membawa paket sendiri (misalnya node-tar) yang dipindai Trivy.
 # Aplikasi tidak butuh npm saat runtime, jadi dibuang dari image akhir.
 RUN rm -rf /usr/local/lib/node_modules/npm \
